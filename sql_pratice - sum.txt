@@ -1,0 +1,281 @@
+Enter password: ****
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 11
+Server version: 8.0.44 MySQL Community Server - GPL
+
+Copyright (c) 2000, 2025, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> show databases;
++--------------------+
+| Database           |
++--------------------+
+| information_schema |
+| mysql              |
+| performance_schema |
+| sys                |
++--------------------+
+4 rows in set (0.01 sec)
+
+mysql> use information_schema;
+Database changed
+mysql> show databases;
++--------------------+
+| Database           |
++--------------------+
+| information_schema |
+| mysql              |
+| performance_schema |
+| sys                |
++--------------------+
+4 rows in set (0.00 sec)
+
+mysql> use information_schema;
+Database changed
+mysql> show tables;
++---------------------------------------+
+| Tables_in_information_schema          |
++---------------------------------------+
+| ADMINISTRABLE_ROLE_AUTHORIZATIONS     |
+| APPLICABLE_ROLES                      |
+| CHARACTER_SETS                        |
+| CHECK_CONSTRAINTS                     |
+| COLLATION_CHARACTER_SET_APPLICABILITY |
+| COLLATIONS                            |
+| COLUMN_PRIVILEGES                     |
+| COLUMN_STATISTICS                     |
+| COLUMNS                               |
+| COLUMNS_EXTENSIONS                    |
+| ENABLED_ROLES                         |
+| ENGINES                               |
+| EVENTS                                |
+| FILES                                 |
+| INNODB_BUFFER_PAGE                    |
+| INNODB_BUFFER_PAGE_LRU                |
+| INNODB_BUFFER_POOL_STATS              |
+| INNODB_CACHED_INDEXES                 |
+| INNODB_CMP                            |
+| INNODB_CMP_PER_INDEX                  |
+| INNODB_CMP_PER_INDEX_RESET            |
+| INNODB_CMP_RESET                      |
+| INNODB_CMPMEM                         |
+| INNODB_CMPMEM_RESET                   |
+| INNODB_COLUMNS                        |
+| INNODB_DATAFILES                      |
+| INNODB_FIELDS                         |
+| INNODB_FOREIGN                        |
+| INNODB_FOREIGN_COLS                   |
+| INNODB_FT_BEING_DELETED               |
+| INNODB_FT_CONFIG                      |
+| INNODB_FT_DEFAULT_STOPWORD            |
+| INNODB_FT_DELETED                     |
+| INNODB_FT_INDEX_CACHE                 |
+| INNODB_FT_INDEX_TABLE                 |
+| INNODB_INDEXES                        |
+| INNODB_METRICS                        |
+| INNODB_SESSION_TEMP_TABLESPACES       |
+| INNODB_TABLES                         |
+| INNODB_TABLESPACES                    |
+| INNODB_TABLESPACES_BRIEF              |
+| INNODB_TABLESTATS                     |
+| INNODB_TEMP_TABLE_INFO                |
+| INNODB_TRX                            |
+| INNODB_VIRTUAL                        |
+| KEY_COLUMN_USAGE                      |
+| KEYWORDS                              |
+| OPTIMIZER_TRACE                       |
+| PARAMETERS                            |
+| PARTITIONS                            |
+| PLUGINS                               |
+| PROCESSLIST                           |
+| PROFILING                             |
+| REFERENTIAL_CONSTRAINTS               |
+| RESOURCE_GROUPS                       |
+| ROLE_COLUMN_GRANTS                    |
+| ROLE_ROUTINE_GRANTS                   |
+| ROLE_TABLE_GRANTS                     |
+| ROUTINES                              |
+| SCHEMA_PRIVILEGES                     |
+| SCHEMATA                              |
+| SCHEMATA_EXTENSIONS                   |
+| ST_GEOMETRY_COLUMNS                   |
+| ST_SPATIAL_REFERENCE_SYSTEMS          |
+| ST_UNITS_OF_MEASURE                   |
+| STATISTICS                            |
+| TABLE_CONSTRAINTS                     |
+| TABLE_CONSTRAINTS_EXTENSIONS          |
+| TABLE_PRIVILEGES                      |
+| TABLES                                |
+| TABLES_EXTENSIONS                     |
+| TABLESPACES                           |
+| TABLESPACES_EXTENSIONS                |
+| TRIGGERS                              |
+| USER_ATTRIBUTES                       |
+| USER_PRIVILEGES                       |
+| VIEW_ROUTINE_USAGE                    |
+| VIEW_TABLE_USAGE                      |
+| VIEWS                                 |
++---------------------------------------+
+79 rows in set (0.01 sec)
+
+mysql> create srinath_university
+    -> ;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'srinath_university' at line 1
+mysql> create database srinath_university
+    -> ;
+Query OK, 1 row affected (0.01 sec)
+
+mysql> create database srinath-university
+    -> ;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '-university' at line 1
+mysql> show databases;
++--------------------+
+| Database           |
++--------------------+
+| information_schema |
+| mysql              |
+| performance_schema |
+| srinath_university |
+| sys                |
++--------------------+
+5 rows in set (0.00 sec)
+
+mysql> use srinath_university;
+Database changed
+mysql> show tables;
+Empty set (0.00 sec)
+
+mysql> create table student(
+    -> ;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '' at line 1
+mysql> create table student(ROLL_NO INT(10), Name VARCHAR(25),CLASS VARCHAR(25),BRANCH VARCHAR(15),PHONE_NUMBER BIGINT(10),EMAIL VARCHAR(25));
+Query OK, 0 rows affected, 2 warnings (0.10 sec)
+
+mysql> SHOW TABLES;
++------------------------------+
+| Tables_in_srinath_university |
++------------------------------+
+| student                      |
++------------------------------+
+1 row in set (0.00 sec)
+
+mysql> desc student;
++--------------+-------------+------+-----+---------+-------+
+| Field        | Type        | Null | Key | Default | Extra |
++--------------+-------------+------+-----+---------+-------+
+| ROLL_NO      | int         | YES  |     | NULL    |       |
+| Name         | varchar(25) | YES  |     | NULL    |       |
+| CLASS        | varchar(25) | YES  |     | NULL    |       |
+| BRANCH       | varchar(15) | YES  |     | NULL    |       |
+| PHONE_NUMBER | bigint      | YES  |     | NULL    |       |
+| EMAIL        | varchar(25) | YES  |     | NULL    |       |
++--------------+-------------+------+-----+---------+-------+
+6 rows in set (0.00 sec)
+
+mysql> describe student;
++--------------+-------------+------+-----+---------+-------+
+| Field        | Type        | Null | Key | Default | Extra |
++--------------+-------------+------+-----+---------+-------+
+| ROLL_NO      | int         | YES  |     | NULL    |       |
+| Name         | varchar(25) | YES  |     | NULL    |       |
+| CLASS        | varchar(25) | YES  |     | NULL    |       |
+| BRANCH       | varchar(15) | YES  |     | NULL    |       |
+| PHONE_NUMBER | bigint      | YES  |     | NULL    |       |
+| EMAIL        | varchar(25) | YES  |     | NULL    |       |
++--------------+-------------+------+-----+---------+-------+
+6 rows in set (0.00 sec)
+
+mysql> insert into student(ROLL_NO,NAME,CLASS,BRANCH,PHONE_NUMBER,EMAIL)VALUES(101,"Abhishek Kumar","MCA","CSE",7292557458,"abhishek@gmail.com");
+Query OK, 1 row affected (0.01 sec)
+
+mysql> select  * from student;
++---------+----------------+-------+--------+--------------+--------------------+
+| ROLL_NO | Name           | CLASS | BRANCH | PHONE_NUMBER | EMAIL              |
++---------+----------------+-------+--------+--------------+--------------------+
+|     101 | Abhishek Kumar | MCA   | CSE    |   7292557458 | abhishek@gmail.com |
++---------+----------------+-------+--------+--------------+--------------------+
+1 row in set (0.00 sec)
+
+mysql> insert into student(ROLL_NO,NAME,CLASS,BRANCH,PHONE_NUMBER,EMAIL)VALUES(102,"Mohit Kumar","MCA","CSE",7292557458,"mohit@gmail.com"),(103,"Shubham Kumar","MCA","CSE",5284524147,"SHUBHAM@GMAIL.COM");
+Query OK, 2 rows affected (0.01 sec)
+Records: 2  Duplicates: 0  Warnings: 0
+
+mysql> select  * from student;
++---------+----------------+-------+--------+--------------+--------------------+
+| ROLL_NO | Name           | CLASS | BRANCH | PHONE_NUMBER | EMAIL              |
++---------+----------------+-------+--------+--------------+--------------------+
+|     101 | Abhishek Kumar | MCA   | CSE    |   7292557458 | abhishek@gmail.com |
+|     102 | Mohit Kumar    | MCA   | CSE    |   7292557458 | mohit@gmail.com    |
+|     103 | Shubham Kumar  | MCA   | CSE    |   5284524147 | SHUBHAM@GMAIL.COM  |
++---------+----------------+-------+--------+--------------+--------------------+
+3 rows in set (0.00 sec)
+
+mysql> UPDATE STUDENT SET CLASS=
+    -> ;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '' at line 1
+mysql> UPDATE STUDENT SET CLASS="BCA"where roll_no=101;
+Query OK, 1 row affected (0.01 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> select  * from student;
++---------+----------------+-------+--------+--------------+--------------------+
+| ROLL_NO | Name           | CLASS | BRANCH | PHONE_NUMBER | EMAIL              |
++---------+----------------+-------+--------+--------------+--------------------+
+|     101 | Abhishek Kumar | BCA   | CSE    |   7292557458 | abhishek@gmail.com |
+|     102 | Mohit Kumar    | MCA   | CSE    |   7292557458 | mohit@gmail.com    |
+|     103 | Shubham Kumar  | MCA   | CSE    |   5284524147 | SHUBHAM@GMAIL.COM  |
++---------+----------------+-------+--------+--------------+--------------------+
+3 rows in set (0.00 sec)
+
+mysql> delete from student where roll_no=102;
+Query OK, 1 row affected (0.01 sec)
+
+mysql> select  * from student;
++---------+----------------+-------+--------+--------------+--------------------+
+| ROLL_NO | Name           | CLASS | BRANCH | PHONE_NUMBER | EMAIL              |
++---------+----------------+-------+--------+--------------+--------------------+
+|     101 | Abhishek Kumar | BCA   | CSE    |   7292557458 | abhishek@gmail.com |
+|     103 | Shubham Kumar  | MCA   | CSE    |   5284524147 | SHUBHAM@GMAIL.COM  |
++---------+----------------+-------+--------+--------------+--------------------+
+2 rows in set (0.00 sec)
+
+mysql> delete email from student;
+ERROR 1109 (42S02): Unknown table 'email' in MULTI DELETE
+mysql> delete EMAIL from student;
+ERROR 1109 (42S02): Unknown table 'email' in MULTI DELETE
+mysql> alter table student drop column email;
+Query OK, 0 rows affected (0.05 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> select  * from student;
++---------+----------------+-------+--------+--------------+
+| ROLL_NO | Name           | CLASS | BRANCH | PHONE_NUMBER |
++---------+----------------+-------+--------+--------------+
+|     101 | Abhishek Kumar | BCA   | CSE    |   7292557458 |
+|     103 | Shubham Kumar  | MCA   | CSE    |   5284524147 |
++---------+----------------+-------+--------+--------------+
+2 rows in set (0.00 sec)
+
+mysql> UPDATE STUDENT SET email=null where roll_no=101;
+ERROR 1054 (42S22): Unknown column 'email' in 'field list'
+mysql> UPDATE STUDENT SET email="" where roll_no=101;
+ERROR 1054 (42S22): Unknown column 'email' in 'field list'
+mysql> UPDATE STUDENT SET class="" where roll_no=101;
+Query OK, 1 row affected (0.01 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> select  * from student;
++---------+----------------+-------+--------+--------------+
+| ROLL_NO | Name           | CLASS | BRANCH | PHONE_NUMBER |
++---------+----------------+-------+--------+--------------+
+|     101 | Abhishek Kumar |       | CSE    |   7292557458 |
+|     103 | Shubham Kumar  | MCA   | CSE    |   5284524147 |
++---------+----------------+-------+--------+--------------+
+2 rows in set (0.00 sec)
+
+mysql> UPDATE STUDENT SET email=null where roll_no=101;
